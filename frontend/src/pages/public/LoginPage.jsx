@@ -34,16 +34,17 @@ const LoginPage = () => {
     }
   };
   const signInDemo = async (email) => {
-    setValue("email", email);
-    setValue("password", "Password123!");
-    const result = await dispatch(loginUser({ email, password: "Password123!" }));
-    if (loginUser.fulfilled.match(result)) {
-      toast.success(`Signed in as ${result.payload.user.fullName}`);
-      redirectForRole(result.payload.user.role);
-    } else {
-      toast.error(result.payload || "Sign in failed");
-    }
-  };
+  setValue("email", email);
+  setValue("password", "Password123!");
+  const result = await dispatch(loginUser({ email, password: "Password123!" }));
+  if (loginUser.fulfilled.match(result)) {
+    toast.success(`Signed in as ${result.payload.user.fullName}`);
+    redirectForRole(result.payload.user.role);
+  } else {
+    toast.error(result.payload || "Sign in failed");
+  }
+};
+  
   return <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
@@ -90,34 +91,35 @@ const LoginPage = () => {
           </button>
         </form>
 
-          <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
-            Quick Demo Access (Password: Password123!)
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-    type="button"
-    onClick={() => signInDemo("seeker@meridian.io")}
-    className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
-  >
-              Job Seeker
-            </button>
-            <button
-    type="button"
-    onClick={() => signInDemo("recruiter@meridian.io")}
-    className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
-  >
-              Recruiter
-            </button>
-            <button
-    type="button"
-    onClick={() => signInDemo("admin@meridian.io")}
-    className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
-  >
-              Admin
-            </button>
-          </div>
-        </div>
+        <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5">
+  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+    Quick Demo Access (Password: Password123!)
+  </p>
+  <div className="grid grid-cols-3 gap-2">
+    <button
+      type="button"
+      onClick={() => signInDemo("seeker@meridian.io")}
+      className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+    >
+      Job Seeker
+    </button>
+    <button
+      type="button"
+      onClick={() => signInDemo("recruiter@meridian.io")}
+      className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+    >
+      Recruiter
+    </button>
+    <button
+      type="button"
+      onClick={() => signInDemo("admin@meridian.io")}
+      className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+    >
+      Admin
+    </button>
+  </div>
+</div>
+
         <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           New to Meridian?{" "}
           <Link to="/register" className="font-medium text-blue-700 dark:text-blue-400 hover:underline">

@@ -10,7 +10,7 @@ import {
   ChevronDown,
   FileCheck2,
   LayoutDashboard,
-  Lock,
+  Headset,
   LogOut,
   Menu,
   PlusSquare,
@@ -55,7 +55,7 @@ const DashboardLayout = () => {
     { label: "Applicants", to: "/recruiter/applicants", icon: Users },
     { label: "Interviews", to: "/recruiter/interviews", icon: CalendarClock },
     { label: "Notifications", to: "/recruiter/notifications", icon: Bell },
-    { label: "Security", to: "/recruiter/password", icon: Lock }
+    { label: "Help & Support", to: "/recruiter/password", icon: Headset }
   ] : [
     { label: "Overview", to: "/seeker", icon: LayoutDashboard, end: true },
     { label: "My Profile", to: "/seeker/profile", icon: UserCircle },
@@ -63,7 +63,7 @@ const DashboardLayout = () => {
     { label: "Saved Jobs", to: "/seeker/saved-jobs", icon: Bookmark },
     { label: "Browse Jobs", to: "/jobs", icon: Briefcase },
     { label: "Notifications", to: "/seeker/notifications", icon: Bell },
-    { label: "Security", to: "/seeker/password", icon: Lock }
+    { label: "Help & Support", to: "/seeker/password", icon: Headset }
   ];
   const baseDashboardPath = role === "admin" ? "/admin" : role === "recruiter" ? "/recruiter" : "/seeker";
   const currentNavLabel = navItems.find(
@@ -78,61 +78,76 @@ const DashboardLayout = () => {
     className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"
     onClick={() => setSidebarOpen(false)}
   />}
-
       <aside
-    className={`fixed inset-y-0 left-0 z-50 w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-transform duration-200 lg:static lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
-  >
+        className={`fixed inset-y-0 left-0 z-50 w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-transform duration-200 lg:static lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5">
           <Link
-    to="/"
-    className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white"
-  >
+            to="/"
+            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+          >
             Meridian
           </Link>
+
           <button
-    type="button"
-    onClick={() => setSidebarOpen(false)}
-    aria-label="Close sidebar"
-    className="lg:hidden rounded-lg p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
-  >
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+            className="lg:hidden rounded-lg p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/70">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {role === "admin" ? "Platform Administration" : role === "recruiter" ? "Recruiter Workspace" : "Candidate Workspace"}
+            {role === "admin"
+              ? "Platform Administration"
+              : role === "recruiter"
+              ? "Recruiter Workspace"
+              : "Candidate Workspace"}
           </p>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+        {/* Navigation Menu */}
+        <nav className="overflow-y-auto px-3 py-4 space-y-1">
           {navItems.map((item) => {
-    const Icon = item.icon;
-    return <NavLink
-      key={item.to}
-      to={item.to}
-      end={item.end}
-      onClick={() => setSidebarOpen(false)}
-      className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${isActive ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"}`}
-    >
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
+                  }`
+                }
+              >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="truncate">{item.label}</span>
-              </NavLink>;
-  })}
+              </NavLink>
+            );
+          })}
         </nav>
 
+        {/* Sign out - immediately below navigation */}
         <div className="border-t border-slate-200 dark:border-slate-800 p-3">
           <button
-    type="button"
-    onClick={handleLogout}
-    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-  >
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+          >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Sign out</span>
           </button>
         </div>
       </aside>
-
+      
       <div className="flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
